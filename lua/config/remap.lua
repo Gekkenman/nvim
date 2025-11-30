@@ -14,7 +14,12 @@ vim.g.maplocalleader = " "
 
 -- Go to nvim config
 vim.keymap.set('n', '<leader>cn', ':edit $MYVIMRC<CR>', { desc = 'configer neovim'})
-
+vim.keymap.set('n', '<leader>n', ':bnext<CR>', { desc = 'next buffer'})
+vim.keymap.set('n', '<leader>p', ':bprev<CR>', { desc = 'previous buffer'})
+-- run cpp file
+vim.keymap.set('n', '<leader>rcpp', ':!g++ % -o %:r && ./%:r<CR>', { desc = 'run cpp file'})
+-- run python file
+vim.keymap.set('n', '<leader>rp', ':!python %<CR>', {desc = 'run python file'})
 -- go to definition
 vim.api.nvim_set_keymap("n", "gD", "<cmd>lua vim.lsp.buf.declaration()<CR>", { noremap = true, silent = true })
 vim.api.nvim_set_keymap("n", "gd", "<cmd>lua vim.lsp.buf.definition()<CR>", { noremap = true, silent = true })

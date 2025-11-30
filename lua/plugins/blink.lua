@@ -5,6 +5,7 @@ return {
 
   version = "1.*",
   opts = {
+	signature = { enabled = true },
     keymap = { preset = "default" },
     appearance = {
       nerd_font_variant = "mono"

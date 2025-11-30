@@ -17,6 +17,9 @@ vim.opt.autoindent = true -- keeps indent from prev line
 -- Mode disable
 vim.opt.showmode = false
 
+-- Set vertical split default to right
+vim.opt.splitright = true
+
 -- Enable break indent
 vim.opt.breakindent = true
 
@@ -53,6 +56,9 @@ vim.diagnostic.config({
   update_in_insert = false, -- don't show diagnostics while typing
   severity_sort = true, -- sort diagnostics by severity
 })
+
+-- Sync clipboard between OS and nvim
+vim.opt.clipboard = 'unnamedplus'
 
 -- If performing an operation that would fail due to unsaved changes in the buffer (like `:q`),
 -- Get a conformation box to save quit or cancel

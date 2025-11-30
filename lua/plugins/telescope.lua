@@ -13,11 +13,6 @@ return {
 		local builtin = require("telescope.builtin")
 		vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = 'Telescope find files' })
 		vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = 'Telescope find help' })
-		vim.keymap.set("n", "<leader>en", function()
-			builtin.find_files{
-				cwd = vim.fn.stdpath("config")
-			}
-		end,
-			{ desc = "Telescope edit neovim" })
+		vim.keymap.set("n", "<leader>cf", builtin.buffers, { desc = "Telescope change file" })
 	end
 }

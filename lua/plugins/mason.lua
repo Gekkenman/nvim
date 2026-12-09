@@ -9,6 +9,7 @@ return {
 		ensure_installed = {
 			"clang",
 			"basedpyright",
+			"codelldb",
 			"django-template-lsp",
 			"lua-language-server lua_ls"
 		}

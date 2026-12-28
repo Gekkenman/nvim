@@ -13,7 +13,7 @@ return {
 					},
 				},
 			},
-			-- debugger is configured separately, later
+			-- the debugger is started from config/debug.lua, it finds codelldb by itself
 			dap = { autoload_configurations = false },
 		}
 	end,

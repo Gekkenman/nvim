@@ -3,40 +3,70 @@ local M = {}
 local esc = vim.fn.shellescape
 
 -- find a file in this folder or a parent folder (stops at your home folder)
-local function find_up(name, dir)
+function M.find_up(name, dir)
 	return vim.fs.find(name, { path = dir, upward = true, stop = vim.env.HOME })[1]
+end
+local find_up = M.find_up
+
+-- how to compile one file (-g is needed by the debugger)
+local compilers = {
+	c = { "gcc -g -Wall", "-lm" },
+	cpp = { "g++ -g -Wall", "" },
+	rust = { "rustc -g", "" },
+}
+
+-- returns: the command that compiles one file, the program it creates
+function M.compile_command(filetype, file)
+	local compiler, flags = unpack(compilers[filetype])
+	local out = vim.fn.fnamemodify(file, ":r")
+	return ("%s %s -o %s %s"):format(compiler, esc(file), esc(out), flags), out
 end
 
 -- compile one file, then run it if compiling worked
-local function compile_and_run(compiler, file, flags)
-	local out = vim.fn.fnamemodify(file, ":r")
-	return ("%s %s -o %s %s && %s"):format(compiler, esc(file), esc(out), flags or "", esc(out))
+local function compile_and_run(filetype, file)
+	local cmd, out = M.compile_command(filetype, file)
+	return cmd .. " && " .. esc(out)
 end
 
-local function c_family(compiler, flags)
-	return function(file, dir)
-		local makefile = find_up("Makefile", dir)
-		if makefile then
-			for line in io.lines(makefile) do
-				if line:match("^run%s*:") and not line:match("^run%s*::?=") then
-					return "make run", vim.fs.dirname(makefile)
-				end
+-- is this C/C++ file part of a project? returns: "make" or "cmake", project folder
+function M.c_project(dir)
+	local makefile = find_up("Makefile", dir)
+	if makefile then
+		for line in io.lines(makefile) do
+			if line:match("^run%s*:") and not line:match("^run%s*::?=") then
+				return "make", vim.fs.dirname(makefile)
 			end
 		end
-		if find_up("CMakeLists.txt", dir) then
+	end
+	local cmake = find_up("CMakeLists.txt", dir)
+	if cmake then
+		return "cmake", vim.fs.dirname(cmake)
+	end
+end
+
+function M.is_header(file)
+	return vim.fn.fnamemodify(file, ":e"):match("^h") ~= nil
+end
+
+local function c_family(filetype)
+	return function(file, dir)
+		local project, root = M.c_project(dir)
+		if project == "make" then
+			return "make run", root
+		elseif project == "cmake" then
 			return nil, "This is a CMake project, <leader>rf cannot run it yet"
 		end
-		if vim.fn.fnamemodify(file, ":e"):match("^h") then
+		if M.is_header(file) then
 			return nil, "This is a header file, open a source file to run"
 		end
-		return compile_and_run(compiler, file, flags), dir
+		return compile_and_run(filetype, file), dir
 	end
 end
 
 -- each function returns: command, folder to run in (or nil, message)
 local runners = {
-	c = c_family("gcc -g -Wall", "-lm"),
-	cpp = c_family("g++ -g -Wall"),
+	c = c_family("c"),
+	cpp = c_family("cpp"),
 
 	python = function(file, dir)
 		if find_up("uv.lock", dir) then
@@ -50,7 +80,7 @@ local runners = {
 	rust = function(file, dir)
 		local cargo = find_up("Cargo.toml", dir)
 		if not cargo then
-			return compile_and_run("rustc -g", file), dir
+			return compile_and_run("rust", file), dir
 		end
 		local name, cmd = esc(vim.fn.fnamemodify(file, ":t:r")), "cargo run"
 		if dir:match("/src/bin$") then

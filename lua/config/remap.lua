@@ -26,20 +26,24 @@ vim.api.nvim_create_autocmd('FileType', {
 -- go to definition
 vim.api.nvim_set_keymap("n", "gD", "<cmd>lua vim.lsp.buf.declaration()<CR>", { noremap = true, silent = true })
 vim.api.nvim_set_keymap("n", "gd", "<cmd>lua vim.lsp.buf.definition()<CR>", { noremap = true, silent = true })
--- dap settings
-vim.keymap.set('n', '<Down>', ':DapStepOver<CR>', { desc = 'Step over' })
-vim.keymap.set('n', '<Right>', ':DapStepInto<CR>', { desc = 'Step into' })
-vim.keymap.set('n', '<Left>', ':DapStepOut<CR>', { desc = 'Step out' })
-vim.keymap.set('n', '<Up>', ':DapRestartFrame<CR>', { desc = 'Restart frame' })
-vim.keymap.set('n', '<leader>b', ':DapToggleBreakpoint<CR>', { desc = 'Toggle breakpoint' })
--- see value under cursor
-vim.keymap.set('n', '<leader>de', function()
-    require('dapui').eval()
-end, { desc = 'Evaluate expression' })
-
-vim.keymap.set('n', '<leader>dee', function()
-    require('dapui').eval(nil, { enter = true })
-end, { desc = 'Enter evaluation window' })
+-- debugger (the arrow keys step while debugging, see plugins/nvim-dap.lua)
+vim.keymap.set('n', '<leader>df', function() require('config.debug').start() end, { desc = 'Debug file / continue' })
+vim.keymap.set('n', '<leader>dl', function() require('config.debug').last() end, { desc = 'Debug last program again' })
+vim.keymap.set('n', '<leader>dq', function() require('dap').terminate() end, { desc = 'Stop debugging' })
+vim.keymap.set('n', '<leader>db', function() require('dap').toggle_breakpoint() end, { desc = 'Toggle breakpoint' })
+vim.keymap.set('n', '<leader>dB', function()
+    vim.ui.input({ prompt = 'Stop only when: ' }, function(condition)
+        if condition and condition ~= '' then
+            require('dap').set_breakpoint(condition)
+        end
+    end)
+end, { desc = 'Breakpoint with condition' })
+vim.keymap.set('n', '<leader>dc', function() require('dap').run_to_cursor() end, { desc = 'Run to cursor' })
+-- press again to go into the popup, q closes it
+vim.keymap.set({ 'n', 'x' }, '<leader>de', function() require('dapui').eval() end, { desc = 'Show value' })
+vim.keymap.set('n', '<leader>du', function() require('dapui').toggle() end, { desc = 'Open/close debugger windows' })
+vim.keymap.set('n', '<leader>dw', function() require('dapui').float_element('watches', { enter = true }) end, { desc = 'Watches popup' })
+vim.keymap.set('n', '<leader>dr', function() require('dapui').float_element('repl', { enter = true }) end, { desc = 'REPL popup' })
 
 -- rust keymaps (only active in rust files)
 vim.api.nvim_create_autocmd('FileType', {

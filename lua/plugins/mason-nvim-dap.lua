@@ -6,7 +6,7 @@ return {
 		"mfussenegger/nvim-dap"
 	},
 	opts = {
-		automatic_installation = false,
-		handlers = {}
+		-- installed automatically if missing ("python" installs debugpy)
+		ensure_installed = { "codelldb", "python" },
 	}
 }

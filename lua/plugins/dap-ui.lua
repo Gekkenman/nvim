@@ -9,6 +9,7 @@ return {
 		local dap, dapui = require("dap"), require("dapui")
 
 		dapui.setup({
+			controls = { enabled = false }, -- we use our own buttons, see config/debug_buttons.lua
 			layouts = {
 				{
 					position = "left",
@@ -26,6 +27,8 @@ return {
 				},
 			},
 		})
+
+		require("config.debug_buttons").setup()
 
 		-- open when debugging starts. They stay open at the end, <leader>du closes them
 		dap.listeners.before.attach.dapui_config = function()

@@ -16,10 +16,13 @@ vim.g.maplocalleader = " "
 vim.keymap.set('n', '<leader>cn', ':edit $MYVIMRC<CR>', { desc = 'configer neovim'})
 vim.keymap.set('n', '<leader>n', ':bnext<CR>', { desc = 'next buffer'})
 vim.keymap.set('n', '<leader>p', ':bprev<CR>', { desc = 'previous buffer'})
--- run cpp file
-vim.keymap.set('n', '<leader>rcpp', ':!g++ % -o %:r && ./%:r<CR>', { desc = 'run cpp file'})
--- run python file
-vim.keymap.set('n', '<leader>rp', ':!python %<CR>', {desc = 'run python file'})
+-- run the current file (only active in these file types, see config/run.lua)
+vim.api.nvim_create_autocmd('FileType', {
+    pattern = { 'rust', 'python', 'c', 'cpp' },
+    callback = function(args)
+        vim.keymap.set('n', '<leader>rf', function() require('config.run').run_file() end, { buffer = args.buf, desc = 'Run file' })
+    end,
+})
 -- go to definition
 vim.api.nvim_set_keymap("n", "gD", "<cmd>lua vim.lsp.buf.declaration()<CR>", { noremap = true, silent = true })
 vim.api.nvim_set_keymap("n", "gd", "<cmd>lua vim.lsp.buf.definition()<CR>", { noremap = true, silent = true })
@@ -42,7 +45,6 @@ end, { desc = 'Enter evaluation window' })
 vim.api.nvim_create_autocmd('FileType', {
     pattern = 'rust',
     callback = function(args)
-        vim.keymap.set('n', '<leader>rr', function() vim.cmd.RustLsp('runnables') end, { buffer = args.buf, desc = 'Rust: choose what to run' })
         vim.keymap.set('n', '<leader>re', function() vim.cmd.RustLsp('explainError') end, { buffer = args.buf, desc = 'Rust: explain error' })
     end,
 })

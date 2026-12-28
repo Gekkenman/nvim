@@ -37,3 +37,12 @@ end, { desc = 'Evaluate expression' })
 vim.keymap.set('n', '<leader>dee', function()
     require('dapui').eval(nil, { enter = true })
 end, { desc = 'Enter evaluation window' })
+
+-- rust keymaps (only active in rust files)
+vim.api.nvim_create_autocmd('FileType', {
+    pattern = 'rust',
+    callback = function(args)
+        vim.keymap.set('n', '<leader>rr', function() vim.cmd.RustLsp('runnables') end, { buffer = args.buf, desc = 'Rust: choose what to run' })
+        vim.keymap.set('n', '<leader>re', function() vim.cmd.RustLsp('explainError') end, { buffer = args.buf, desc = 'Rust: explain error' })
+    end,
+})

@@ -5,6 +5,8 @@ return {
 	},
 	config = function()
 		require("telescope").setup({
+			-- telescope 0.1.8 cannot use the new nvim-treesitter, so previews use normal syntax colors
+			defaults = { preview = { treesitter = false } },
 			extensions = { fzf = {} }
 		})
 

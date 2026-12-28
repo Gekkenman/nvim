@@ -1,15 +1,10 @@
 return {
-	"williamboman/mason-lspconfig.nvim",
-	dependencies = {"mason.nvim"},
-	config = function()
-		require("mason-lspconfig").setup()
-		require("mason-lspconfig").setup_handlers({
-			function (server_name) -- default handler (optional)
-				require("lspconfig")[server_name].setup({})
-			end,
-			-- rustaceanvim starts rust-analyzer, so do nothing here
-			["rust_analyzer"] = function() end,
-		})
-	end,
+	"mason-org/mason-lspconfig.nvim",
+	dependencies = { "mason-org/mason.nvim", "neovim/nvim-lspconfig" },
+	-- starts every language server installed with Mason
+	opts = {
+		automatic_enable = {
+			exclude = { "rust_analyzer" }, -- rustaceanvim starts this one
+		},
+	},
 }
-

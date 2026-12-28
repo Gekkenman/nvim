@@ -1,12 +1,10 @@
 return {
-	'nvim-telescope/telescope.nvim', tag = '0.1.8',
+	'nvim-telescope/telescope.nvim', tag = 'v0.2.2',
 	dependencies = { 'nvim-lua/plenary.nvim',
 		{ 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' }
 	},
 	config = function()
 		require("telescope").setup({
-			-- telescope 0.1.8 cannot use the new nvim-treesitter, so previews use normal syntax colors
-			defaults = { preview = { treesitter = false } },
 			extensions = { fzf = {} }
 		})
 

@@ -5,13 +5,5 @@ return {
 			log_level = vim.log.levels.DEBUG
 		})
 	end,
-	opts = {
-		ensure_installed = {
-			"clang",
-			"basedpyright",
-			"codelldb",
-			"django-template-lsp",
-			"lua-language-server lua_ls"
-		}
-	}
+	-- language servers to install are listed in mason-lspconfig.lua
 }

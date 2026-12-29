@@ -6,7 +6,10 @@ return {
 		-- installed automatically if missing
 		ensure_installed = { "basedpyright", "clangd", "djlsp", "lua_ls" },
 		automatic_enable = {
-			exclude = { "rust_analyzer" }, -- rustaceanvim starts this one
+			exclude = {
+				"rust_analyzer", -- rustaceanvim starts this one
+				"djls", -- we use djlsp for Django, two of them give double suggestions
+			},
 		},
 	},
 }

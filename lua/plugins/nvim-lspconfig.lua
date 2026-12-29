@@ -11,5 +11,11 @@ return {
                 },
             },
         })
+
+        -- only log real errors, or the log file gets very big
+        vim.lsp.config("clangd", { cmd = { "clangd", "--log=error" } })
+
+        -- only start the Django server in Django projects
+        vim.lsp.config("djlsp", { root_markers = { "manage.py" }, workspace_required = true })
     end,
 }

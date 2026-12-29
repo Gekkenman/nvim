@@ -60,6 +60,9 @@ vim.diagnostic.config({
 -- Sync clipboard between OS and nvim
 vim.opt.clipboard = 'unnamedplus'
 
+-- Remember undo history, so u still works after you close and reopen a file
+vim.opt.undofile = true
+
 -- If performing an operation that would fail due to unsaved changes in the buffer (like `:q`),
 -- Get a conformation box to save quit or cancel
 vim.opt.confirm = true

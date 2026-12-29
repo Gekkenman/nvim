@@ -15,6 +15,9 @@ return {
 		require("telescope").setup({
 			extensions = { fzf = {} },
 			pickers = {
+				-- also look in dotfiles, but not in .git
+				find_files = { find_command = { "rg", "--files", "--hidden", "--glob", "!**/.git/*" } },
+				live_grep = { additional_args = { "--hidden", "--glob", "!**/.git/*" } },
 				buffers = {
 					sort_mru = true, -- last used file first
 					mappings = {
@@ -29,6 +32,7 @@ return {
 
 		local builtin = require("telescope.builtin")
 		vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = 'Telescope find files' })
+		vim.keymap.set("n", "<leader>fg", builtin.live_grep, { desc = 'Telescope find text in files' })
 		vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = 'Telescope find help' })
 		vim.keymap.set("n", "<leader>cf", builtin.buffers, { desc = "Telescope change file" })
 	end

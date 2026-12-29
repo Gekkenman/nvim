@@ -7,6 +7,7 @@ return {
     -- refer to the configuration section below
     spec = {
       { "<leader>d", group = "debug" },
+      { "<leader>f", group = "find" },
     },
   },
   keys = {

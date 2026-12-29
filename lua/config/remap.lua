@@ -16,6 +16,11 @@ vim.g.maplocalleader = " "
 vim.keymap.set('n', '<leader>cn', ':edit $MYVIMRC<CR>', { desc = 'configer neovim'})
 vim.keymap.set('n', '<leader>n', ':bnext<CR>', { desc = 'next buffer'})
 vim.keymap.set('n', '<leader>p', ':bprev<CR>', { desc = 'previous buffer'})
+
+-- move between folders
+vim.keymap.set('n', '-', function() require('config.sidebar').open() end, { desc = 'Open folder on the left' })
+vim.keymap.set('n', '<leader>fp', function() require('config.projects').pick() end, { desc = 'Find project' })
+
 -- run the current file (only active in these file types, see config/run.lua)
 vim.api.nvim_create_autocmd('FileType', {
     pattern = { 'rust', 'python', 'c', 'cpp' },

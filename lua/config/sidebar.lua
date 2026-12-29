@@ -12,7 +12,8 @@ end
 -- can we open a file in this window? (not in the sidebar or the debugger windows)
 function M.is_normal(win)
 	local buf = vim.bo[vim.api.nvim_win_get_buf(win)]
-	return not vim.w[win].oil_sidebar and (buf.buftype == "" or buf.filetype == "oil")
+	return not vim.w[win].oil_sidebar
+		and (buf.buftype == "" or buf.filetype == "oil" or buf.filetype == "snacks_dashboard")
 end
 
 -- go to the last used normal window, or make one on the right

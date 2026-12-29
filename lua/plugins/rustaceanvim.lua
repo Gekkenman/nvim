@@ -36,5 +36,20 @@ return {
 				})
 			end,
 		})
+
+		-- hide errors while typing, show them again in normal mode
+		vim.api.nvim_create_autocmd("ModeChanged", {
+			group = vim.api.nvim_create_augroup("rust_hide_errors", { clear = true }),
+			callback = function(args)
+				if vim.bo[args.buf].filetype ~= "rust" then return end
+				local mode = vim.v.event.new_mode
+				local filter = { bufnr = args.buf }
+				if mode:match("^i") then
+					vim.diagnostic.enable(false, filter)
+				elseif mode == "n" and not vim.diagnostic.is_enabled(filter) then
+					vim.diagnostic.enable(true, filter)
+				end
+			end,
+		})
 	end,
 }

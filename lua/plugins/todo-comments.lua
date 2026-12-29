@@ -2,6 +2,11 @@ return {
   "folke/todo-comments.nvim",
   dependencies = { "nvim-lua/plenary.nvim" },
   opts = {
+		-- extra keyword, the default ones (TODO, FIX, NOTE...) keep working
+		keywords = {
+			FEEDBACK = { icon = "\u{f075} ", color = "#FF9E3B" },
+		},
+
 		-- jump to next todo
 		vim.keymap.set("n", "]t", function()
 		  require("todo-comments").jump_next()

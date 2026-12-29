@@ -4,7 +4,7 @@ return {
 	-- starts every language server installed with Mason
 	opts = {
 		-- installed automatically if missing
-		ensure_installed = { "basedpyright", "clangd", "djlsp", "lua_ls" },
+		ensure_installed = { "basedpyright", "clangd", "djlsp", "lua_ls", "tombi" },
 		automatic_enable = {
 			exclude = {
 				"rust_analyzer", -- rustaceanvim starts this one

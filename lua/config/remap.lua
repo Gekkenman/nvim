@@ -14,8 +14,13 @@ vim.g.maplocalleader = " "
 
 -- Go to nvim config
 vim.keymap.set('n', '<leader>cn', ':edit $MYVIMRC<CR>', { desc = 'configer neovim'})
-vim.keymap.set('n', '<leader>n', ':bnext<CR>', { desc = 'next buffer'})
-vim.keymap.set('n', '<leader>p', ':bprev<CR>', { desc = 'previous buffer'})
+
+-- switch between open files (they are shown at the top)
+vim.keymap.set('n', '<Tab>', function() require('config.buffers').next() end, { desc = 'Next file' })
+vim.keymap.set('n', '<S-Tab>', function() require('config.buffers').prev() end, { desc = 'Previous file' })
+vim.keymap.set('n', '<leader>x', function() require('config.buffers').close() end, { desc = 'Close file' })
+-- many terminals see Ctrl-i and Tab as the same key. If yours does not, Ctrl-i still jumps forward
+vim.keymap.set('n', '<C-i>', '<C-i>', { desc = 'Jump forward' })
 
 -- move between folders
 vim.keymap.set('n', '-', function() require('config.sidebar').open() end, { desc = 'Open folder on the left' })

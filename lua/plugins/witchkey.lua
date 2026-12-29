@@ -8,6 +8,7 @@ return {
     spec = {
       { "<leader>d", group = "debug" },
       { "<leader>f", group = "find" },
+      { "<leader>u", group = "uv (python)" },
     },
   },
   keys = {

@@ -10,17 +10,17 @@ local function windows()
 end
 
 -- can we open a file in this window? (not in the sidebar or the debugger windows)
-local function is_normal(win)
+function M.is_normal(win)
 	local buf = vim.bo[vim.api.nvim_win_get_buf(win)]
 	return not vim.w[win].oil_sidebar and (buf.buftype == "" or buf.filetype == "oil")
 end
 
 -- go to the last used normal window, or make one on the right
-local function go_to_normal_window(sidebar)
+function M.go_to_normal_window(from)
 	local wins = windows()
 	table.insert(wins, 1, vim.fn.win_getid(vim.fn.winnr("#")))
 	for _, win in ipairs(wins) do
-		if vim.api.nvim_win_is_valid(win) and is_normal(win) then
+		if vim.api.nvim_win_is_valid(win) and M.is_normal(win) then
 			vim.api.nvim_set_current_win(win)
 			return
 		end
@@ -28,7 +28,9 @@ local function go_to_normal_window(sidebar)
 	vim.cmd("rightbelow vnew")
 	vim.bo.bufhidden = "wipe"
 	vim.wo.winfixwidth = false
-	vim.api.nvim_win_set_width(sidebar, width)
+	if vim.w[from].oil_sidebar then
+		vim.api.nvim_win_set_width(from, width)
+	end
 end
 
 function M.open()
@@ -77,7 +79,7 @@ function M.select(split)
 				if vim.endswith(vim.api.nvim_buf_get_name(buf), "/") then
 					vim.api.nvim_set_current_win(sidebar)
 				else
-					go_to_normal_window(sidebar)
+					M.go_to_normal_window(sidebar)
 					if split then
 						cmd = split == "vertical" and "vertical sbuffer " or "sbuffer "
 					end

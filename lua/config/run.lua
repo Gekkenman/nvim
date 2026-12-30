@@ -129,6 +129,7 @@ function M.run_file()
 			end
 		end,
 	})
+	vim.bo[buf].buflisted = false -- it is not a file, so <Tab> and <leader>x skip it
 	vim.keymap.set("n", "q", "<cmd>bdelete!<CR>", { buffer = buf, desc = "Close run window" })
 	vim.cmd("startinsert") -- so you can type input
 end

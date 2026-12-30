@@ -84,15 +84,22 @@ local function color_of(part, char)
 	return ({ r = "StartRing", o = "StartOuterRing" })[part]
 end
 
--- the drawing as pieces of colored text
+-- the drawing as pieces of colored text. Neighbours with the same color are one piece, that draws faster
 local function colored_planet()
 	local text = {}
 	local part_lines = vim.split(parts, "\n")
 	for row, line in ipairs(vim.split(planet, "\n")) do
-		local chars = vim.fn.split(line, "\\zs")
-		for col = 1, M.width do -- every line equally wide, or centering bends the drawing
-			local char = chars[col] or " "
-			table.insert(text, { char, hl = color_of(part_lines[row]:sub(col, col), char) })
+		line = line .. (" "):rep(M.width - #line) -- every line equally wide, or centering bends the drawing
+		local piece
+		for col = 1, M.width do
+			local char = line:sub(col, col)
+			local color = color_of(part_lines[row]:sub(col, col), char)
+			if piece and piece.hl == color then
+				piece[1] = piece[1] .. char
+			else
+				piece = { char, hl = color }
+				table.insert(text, piece)
+			end
 		end
 		table.insert(text, { "\n" })
 	end
@@ -116,7 +123,8 @@ local function random_numbers(start)
 	return next_number
 end
 
-local function draw_stars(buf, win)
+local function draw_stars(dashboard)
+	local buf, win = dashboard.buf, dashboard.win
 	local width, height = vim.api.nvim_win_get_width(win), vim.api.nvim_win_get_height(win)
 	vim.api.nvim_buf_clear_namespace(buf, star_space, 0, -1)
 
@@ -126,6 +134,10 @@ local function draw_stars(buf, win)
 		vim.bo[buf].modifiable = true
 		vim.api.nvim_buf_set_lines(buf, -1, -1, false, vim.fn["repeat"]({ "" }, missing))
 		vim.bo[buf].modifiable = false
+	end
+	-- tell snacks about them too, or it gives an error when the cursor goes below the menu
+	for row = #dashboard.lines + 1, height do
+		dashboard.lines[row] = ""
 	end
 
 	-- where the drawing and text are on each line
@@ -171,6 +183,20 @@ local menu = {
 	{ "q", "Quit", ":qa" },
 }
 
+-- keep the bottom right empty on the home screen: no line number (ruler)
+-- and no flickering keys when you move (showcmd). Files still show both
+local corner_group = vim.api.nvim_create_augroup("start_screen_corner", { clear = true })
+for event, show in pairs({ Opened = false, Closed = true }) do
+	vim.api.nvim_create_autocmd("User", {
+		pattern = "SnacksDashboard" .. event,
+		group = corner_group,
+		callback = function()
+			vim.o.ruler = show
+			vim.o.showcmd = show
+		end,
+	})
+end
+
 -- leave out what does not fit. This runs again when the window changes size
 function M.sections(dashboard)
 	set_colors()
@@ -181,7 +207,7 @@ function M.sections(dashboard)
 	vim.schedule(function()
 		if vim.api.nvim_win_is_valid(dashboard.win) and vim.api.nvim_win_get_buf(dashboard.win) == dashboard.buf then
 			vim.api.nvim_win_call(dashboard.win, function() vim.fn.winrestview({ topline = 1 }) end)
-			draw_stars(dashboard.buf, dashboard.win)
+			draw_stars(dashboard)
 		end
 	end)
 

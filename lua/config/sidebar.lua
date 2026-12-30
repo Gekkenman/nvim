@@ -92,7 +92,13 @@ function M.select(split)
 			end,
 		}
 	end
-	require("oil").select(opts)
+	local oil_win = vim.w.oil_sidebar and vim.api.nvim_get_current_win()
+	require("oil").select(opts, function()
+		-- close the sidebar after opening a file. Going into a folder keeps it open
+		if oil_win and vim.api.nvim_win_is_valid(oil_win) and vim.api.nvim_get_current_win() ~= oil_win then
+			vim.api.nvim_win_close(oil_win, false)
+		end
+	end)
 end
 
 return M

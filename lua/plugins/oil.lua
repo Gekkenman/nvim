@@ -6,11 +6,33 @@ local function sidebar(name, ...)
 	end
 end
 
+-- make oil's popups look like telescope
+local popup = {
+	border = "rounded",
+	win_options = {
+		winhighlight = "NormalFloat:TelescopeNormal,FloatBorder:TelescopeBorder,FloatTitle:TelescopeTitle",
+	},
+}
+
 return {
 	"stevearc/oil.nvim",
 	lazy = false, -- so "nvim some-folder" opens in oil too
 	dependencies = { "echasnovski/mini.icons" },
+	init = function()
+		-- oil has no setting for a title on the yes/no popup, so add it when the popup opens
+		vim.api.nvim_create_autocmd("FileType", {
+			pattern = "oil_preview",
+			group = vim.api.nvim_create_augroup("oil_popup_title", { clear = true }),
+			callback = function()
+				if vim.api.nvim_win_get_config(0).relative ~= "" then
+					vim.api.nvim_win_set_config(0, { title = " Save changes? ", title_pos = "center" })
+				end
+			end,
+		})
+	end,
 	opts = {
+		confirmation = popup, -- the yes/no question
+		progress = popup, -- shown when saving takes a while
 		delete_to_trash = true,
 		watch_for_changes = true, -- show changes made outside nvim
 		keymaps = {

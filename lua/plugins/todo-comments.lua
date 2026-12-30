@@ -5,6 +5,7 @@ return {
 		-- extra keyword, the default ones (TODO, FIX, NOTE...) keep working
 		keywords = {
 			FEEDBACK = { icon = "\u{f075} ", color = "#FF9E3B" },
+			QUESTION = { icon = "\u{f059} ", color = "#A970FF" },
 		},
 
 		-- jump to next todo

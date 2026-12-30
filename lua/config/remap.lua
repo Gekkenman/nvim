@@ -12,9 +12,6 @@ vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper win
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
--- Go to nvim config
-vim.keymap.set('n', '<leader>cn', ':edit $MYVIMRC<CR>', { desc = 'configer neovim'})
-
 -- switch between open files (they are shown at the top)
 vim.keymap.set('n', '<Tab>', function() require('config.buffers').next() end, { desc = 'Next file' })
 vim.keymap.set('n', '<S-Tab>', function() require('config.buffers').prev() end, { desc = 'Previous file' })

@@ -175,11 +175,10 @@ local function draw_stars(dashboard)
 end
 
 local menu = {
+	{ "p", "Projects", function() require("config.projects").pick() end },
 	{ "f", "Find file", ":Telescope find_files" },
 	{ "g", "Search text", ":Telescope live_grep" },
-	{ "p", "Projects", function() require("config.projects").pick() end },
 	{ "-", "Browse folder", function() require("config.sidebar").open() end },
-	{ "c", "Nvim config", ":edit $MYVIMRC" },
 	{ "q", "Quit", ":qa" },
 }
 

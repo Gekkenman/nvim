@@ -47,26 +47,7 @@ local function go_home()
 			vim.api.nvim_win_close(win, false) -- splits that show the same empty file
 		end
 	end
-
-	-- hide the bars at the top and bottom, until you open something
-	local group = vim.api.nvim_create_augroup("home_screen_bars", { clear = true })
-	local tabline, statusline = vim.o.showtabline, vim.o.laststatus
-	vim.o.showtabline, vim.o.laststatus = 0, 0
-	local function show_bars()
-		vim.api.nvim_clear_autocmds({ group = group })
-		vim.o.showtabline, vim.o.laststatus = tabline, statusline
-	end
 	require("snacks.dashboard").open({ buf = buf, win = home })
-	vim.api.nvim_create_autocmd("BufWipeout", { group = group, buffer = buf, callback = show_bars })
-	vim.api.nvim_create_autocmd("WinEnter", {
-		group = group,
-		callback = function()
-			local win = vim.api.nvim_get_current_win()
-			if win ~= home and vim.api.nvim_win_get_config(win).relative == "" then
-				show_bars()
-			end
-		end,
-	})
 end
 
 -- closing the last file brings you back to the home screen

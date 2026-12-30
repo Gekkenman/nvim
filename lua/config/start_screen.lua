@@ -196,6 +196,43 @@ for event, show in pairs({ Opened = false, Closed = true }) do
 	})
 end
 
+-- hide the bars at the top and bottom when the home screen is the only window.
+-- They come back when you open a file or the sidebar
+local bars -- how the bars were before hiding them
+
+local function show_bars()
+	if bars then
+		vim.o.showtabline, vim.o.laststatus = bars.top, bars.bottom
+		bars = nil
+	end
+end
+
+local function is_popup(win)
+	return vim.api.nvim_win_get_config(win).relative ~= ""
+end
+
+local function update_bars()
+	if is_popup(0) then
+		return
+	elseif vim.bo.filetype ~= "snacks_dashboard" then
+		return show_bars()
+	end
+	for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+		if win ~= vim.api.nvim_get_current_win() and not is_popup(win) then
+			return show_bars()
+		end
+	end
+	if vim.o.laststatus ~= 0 then -- when nvim starts, snacks already hides them
+		bars = { top = vim.o.showtabline, bottom = vim.o.laststatus }
+		vim.o.showtabline, vim.o.laststatus = 0, 0
+	end
+end
+
+local bars_group = vim.api.nvim_create_augroup("start_screen_bars", { clear = true })
+vim.api.nvim_create_autocmd("WinEnter", { group = bars_group, callback = update_bars })
+vim.api.nvim_create_autocmd("User", { pattern = "SnacksDashboardOpened", group = bars_group, callback = update_bars })
+vim.api.nvim_create_autocmd("User", { pattern = "SnacksDashboardClosed", group = bars_group, callback = show_bars })
+
 -- leave out what does not fit. This runs again when the window changes size
 function M.sections(dashboard)
 	set_colors()

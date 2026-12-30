@@ -36,6 +36,15 @@ vim.api.nvim_create_autocmd('FileType', {
 -- go to definition
 vim.api.nvim_set_keymap("n", "gD", "<cmd>lua vim.lsp.buf.declaration()<CR>", { noremap = true, silent = true })
 vim.api.nvim_set_keymap("n", "gd", "<cmd>lua vim.lsp.buf.definition()<CR>", { noremap = true, silent = true })
+-- show the full text of the errors on this line
+-- press again to go into the popup, q closes it
+vim.keymap.set('n', '<leader>e', function()
+    local _, win = vim.diagnostic.open_float({ scope = 'line', source = true, border = 'rounded', max_width = 100 })
+    if win then
+        -- same background as the editor, so no dark edge sticks out around the border
+        vim.wo[win].winhighlight = 'NormalFloat:Normal,FloatBorder:Normal'
+    end
+end, { desc = 'Show full error' })
 -- debugger (the arrow keys step while debugging, see plugins/nvim-dap.lua)
 vim.keymap.set('n', '<leader>df', function() require('config.debug').start() end, { desc = 'Debug file / continue' })
 vim.keymap.set('n', '<leader>dl', function() require('config.debug').last() end, { desc = 'Debug last program again' })

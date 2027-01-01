@@ -4,7 +4,7 @@ return {
   opts = {
 		-- extra keyword, the default ones (TODO, FIX, NOTE...) keep working
 		keywords = {
-			FEEDBACK = { icon = "\u{f075} ", color = "#FF9E3B" },
+			FEEDBACK = { icon = "\u{f075} ", color = "#5FD75F" },
 			QUESTION = { icon = "\u{f059} ", color = "#A970FF" },
 		},
 

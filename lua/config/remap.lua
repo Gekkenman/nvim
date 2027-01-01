@@ -19,6 +19,7 @@ vim.keymap.set('n', '<leader>rw', function() require('config.resize_window').sta
 vim.keymap.set('n', '<Tab>', function() require('config.buffers').next() end, { desc = 'Next file' })
 vim.keymap.set('n', '<S-Tab>', function() require('config.buffers').prev() end, { desc = 'Previous file' })
 vim.keymap.set('n', '<leader>x', function() require('config.buffers').close() end, { desc = 'Close file' })
+
 -- many terminals see Ctrl-i and Tab as the same key. If yours does not, Ctrl-i still jumps forward
 vim.keymap.set('n', '<C-i>', '<C-i>', { desc = 'Jump forward' })
 
@@ -33,9 +34,11 @@ vim.api.nvim_create_autocmd('FileType', {
         vim.keymap.set('n', '<leader>rf', function() require('config.run').run_file() end, { buffer = args.buf, desc = 'Run file' })
     end,
 })
+
 -- go to definition
 vim.api.nvim_set_keymap("n", "gD", "<cmd>lua vim.lsp.buf.declaration()<CR>", { noremap = true, silent = true })
 vim.api.nvim_set_keymap("n", "gd", "<cmd>lua vim.lsp.buf.definition()<CR>", { noremap = true, silent = true })
+
 -- show the full text of the errors on this line
 -- press again to go into the popup, q closes it
 vim.keymap.set('n', '<leader>e', function()
@@ -45,6 +48,7 @@ vim.keymap.set('n', '<leader>e', function()
         vim.wo[win].winhighlight = 'NormalFloat:Normal,FloatBorder:Normal'
     end
 end, { desc = 'Show full error' })
+
 -- debugger (the arrow keys step while debugging, see plugins/nvim-dap.lua)
 vim.keymap.set('n', '<leader>df', function() require('config.debug').start() end, { desc = 'Debug file / continue' })
 vim.keymap.set('n', '<leader>dl', function() require('config.debug').last() end, { desc = 'Debug last program again' })
@@ -58,6 +62,7 @@ vim.keymap.set('n', '<leader>dB', function()
     end)
 end, { desc = 'Breakpoint with condition' })
 vim.keymap.set('n', '<leader>dc', function() require('dap').run_to_cursor() end, { desc = 'Run to cursor' })
+
 -- press again to go into the popup, q closes it
 vim.keymap.set({ 'n', 'x' }, '<leader>de', function() require('dapui').eval() end, { desc = 'Show value' })
 vim.keymap.set('n', '<leader>du', function() require('dapui').toggle() end, { desc = 'Open/close debugger windows' })

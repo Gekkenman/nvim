@@ -30,7 +30,7 @@ return {
 
 		require("config.debug_buttons").setup()
 
-		-- open when debugging starts. They stay open at the end, <leader>du closes them
+		-- open when debugging starts. They stay open when the program ends, <leader>dq closes them
 		dap.listeners.before.attach.dapui_config = function()
 		  dapui.open()
 		end

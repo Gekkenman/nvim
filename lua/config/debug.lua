@@ -140,4 +140,10 @@ function M.last()
 	end
 end
 
+-- stop debugging and close the debugger windows. Also closes them if the program already ended
+function M.stop()
+	require("dap").terminate()
+	require("dapui").close()
+end
+
 return M

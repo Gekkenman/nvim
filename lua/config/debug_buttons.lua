@@ -33,7 +33,7 @@ local buttons = {
 	{ icon = icons.step_into, name = "Step into  →", hl = "DapUIStepInto", needs = "stopped", click = function() dap.step_into() end },
 	{ icon = icons.step_out, name = "Step out  ←", hl = "DapUIStepOut", needs = "stopped", click = function() dap.step_out() end },
 	{ icon = icons.run_last, name = "Restart  Shift+↑", hl = "DapUIRestart", needs = "session", click = function() dap.restart() end },
-	{ icon = icons.terminate, name = "Stop  <leader>dq", hl = "DapUIStop", needs = "session", click = function() dap.terminate() end },
+	{ icon = icons.terminate, name = "Stop  <leader>dq", hl = "DapUIStop", needs = "session", click = function() require("config.debug").stop() end },
 }
 
 local hovered -- number of the button under the mouse

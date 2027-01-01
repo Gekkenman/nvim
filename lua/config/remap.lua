@@ -12,6 +12,9 @@ vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper win
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
+-- resize the window with the arrow keys, CTRL+<hjkl> still switches windows, Enter when done
+vim.keymap.set('n', '<leader>rw', function() require('config.resize_window').start() end, { desc = 'Resize window' })
+
 -- switch between open files (they are shown at the top)
 vim.keymap.set('n', '<Tab>', function() require('config.buffers').next() end, { desc = 'Next file' })
 vim.keymap.set('n', '<S-Tab>', function() require('config.buffers').prev() end, { desc = 'Previous file' })
